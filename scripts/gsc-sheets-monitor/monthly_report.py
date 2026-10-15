@@ -735,8 +735,9 @@ def _discover_ga4_property(creds):
 # ============================================================================
 # The tab carries content this script does not produce: the NOTES block, the
 # "WhatsApp button clicks (all CTAs)" row, and the GA4 rows for Jan-Jun 2026
-# (the property behind G-16L2MWL33B was deleted, so those numbers exist only
-# in the sheet). _write_web_report_full() calls ws.clear() and rebuilds every
+# (the property behind G-16L2MWL33B sits in the "Centra Biotech Indonesia" GA
+# account, which this script's token cannot read, so here those numbers exist
+# only in the sheet). _write_web_report_full() calls ws.clear() and rebuilds every
 # row, which destroys all of it on any run where GA4 comes back empty - the
 # hazard --auth-only was added to dodge. write_web_report() writes only the
 # cells the script owns, by looking the label up in column A, so row order and
