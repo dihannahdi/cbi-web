@@ -82,7 +82,7 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ blog, lang }) => {
-  const imageUrl = blog.image?.url ? getImageUrl(blog.image.url) : "/images/placeholder-blog.jpg";
+  const imageUrl = blog.image?.url ? getImageUrl(blog.image.url) : "/og-image.jpg";
   
   return (
     <Link 

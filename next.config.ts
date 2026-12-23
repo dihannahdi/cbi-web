@@ -130,10 +130,18 @@ const nextConfig: NextConfig = {
   },
   
   // Redirects for SEO (handle trailing slashes, old routes, etc.)
-  // NOTE: www to non-www redirect is handled by Vercel domain settings
-  // Do NOT add www redirect here to avoid redirect loops
+  // Canonical host is www. nginx and Cloudflare serve both hosts without
+  // redirecting either way (checked 2026-12-23), so this is the only host
+  // redirect. Never add a www -> non-www rule anywhere: it would loop.
   async redirects() {
     return [
+      // /api/ is left out so existing callers on the bare host keep working.
+      {
+        source: '/:path((?!api/).*)',
+        has: [{ type: 'host', value: 'centrabiotechindonesia.com' }],
+        destination: 'https://www.centrabiotechindonesia.com/:path',
+        permanent: true,
+      },
       // =====================================================
       // LEGACY /produk/ FOLDER REDIRECTS (keep for old links)
       // Redirect old /produk/ paths to new /produk-layanan/ paths

@@ -515,7 +515,7 @@ export default async function RajabioProductPage({
         {/* Watermark Logo like VisionMissionSection */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 opacity-[0.03]">
           <Image
-            src="/logo-cbi.png"
+            src="/logo-mark.png"
             alt=""
             fill
             className="object-contain brightness-0"

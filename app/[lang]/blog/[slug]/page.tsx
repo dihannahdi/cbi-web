@@ -4,6 +4,7 @@ import HeroSection from "@/components/media/article-detail/HeroSection";
 import ArticleDetail from "@/components/media/article-detail/ArticleDetail";
 import Breadcrumb from "@/components/common/BreadScrumb";
 import { SITE_CONFIG, cleanMetaDescription, normalizeSeoTitle } from "@/utils/seo";
+import { getArticleAlternates } from "@/utils/articleAlternates";
 import { getImageUrl } from "@/utils/getImageUrl";
 import { 
   generateArticleWithSpeakableSchema,
@@ -112,7 +113,7 @@ export async function generateMetadata({
   );
   // Get focus keyphrase from Strapi for keywords
   const focusKeyphrase = blog.focus_keyphrase;
-  const imageUrl = blog.image?.url ? getImageUrl(blog.image.url) : `${SITE_CONFIG.url}/images/og-blog.jpg`;
+  const imageUrl = blog.image?.url ? getImageUrl(blog.image.url) : `${SITE_CONFIG.url}/og-image.jpg`;
   
   // Get author name from author object
   const authorName = blog.author 
@@ -127,14 +128,7 @@ export async function generateMetadata({
       ? [focusKeyphrase, 'blog', 'bioteknologi', 'centra biotech', blog.type].filter(Boolean) 
       : ['blog', 'bioteknologi', 'centra biotech', blog.type].filter(Boolean),
     authors: [{ name: authorName }],
-    alternates: {
-      canonical: `${SITE_CONFIG.url}/${lang}/blog/${slug}`,
-      languages: {
-        'id': `${SITE_CONFIG.url}/id/blog/${slug}`,
-        'en': `${SITE_CONFIG.url}/en/blog/${slug}`,
-        'x-default': `${SITE_CONFIG.url}/id/blog/${slug}`,
-      },
-    },
+    alternates: await getArticleAlternates('blog', slug, lang),
     openGraph: {
       title,  // Full title for social sharing
       description,

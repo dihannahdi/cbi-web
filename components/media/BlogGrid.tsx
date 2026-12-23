@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import ArticleCard from "@/components/media/ArticleCard";
+import ArticleCard, { type ArticleCardData } from "@/components/media/ArticleCard";
 import Pagination from "@/components/common/Pagination";
-import { ArticleItem } from "@/types/responseTypes/article/articleItem";
 import { Locale } from "@/i18n-config";
 import { Dictionary } from "@/dictionaries";
 
 interface BlogGridProps {
-  articles: ArticleItem[];
+  articles: ArticleCardData[];
   lang: Locale;
   dict: Dictionary;
   itemsPerPage?: number;

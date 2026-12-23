@@ -36,7 +36,7 @@ export function safeGet<T>(
  */
 export function safeImageUrl(
   image: any,
-  placeholder: string = '/images/placeholder.png'
+  placeholder: string = '/placeholder-image.png'
 ): string {
   if (!image) return placeholder;
   if (typeof image === 'string') return image;

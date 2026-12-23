@@ -10,6 +10,7 @@ import ArticleDetail from "@/components/media/article-detail/ArticleDetail";
 import Breadcrumb from "@/components/common/BreadScrumb";
 
 import { generateArticleMetadata, SITE_CONFIG, cleanMetaDescription } from "@/utils/seo";
+import { getArticleAlternates } from "@/utils/articleAlternates";
 import { 
   generateNewsArticleWithSpeakableSchema,
   generateBreadcrumbSchema,
@@ -101,13 +102,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return {
       ...metadata,
-      alternates: {
-        canonical: `${SITE_CONFIG.url}/${lang}/news/${slug}`,
-        languages: {
-          'id': `${SITE_CONFIG.url}/id/news/${slug}`,
-          'en': `${SITE_CONFIG.url}/en/news/${slug}`,
-        },
-      },
+      alternates: await getArticleAlternates('news', slug, lang),
     };
   } catch (error) {
     console.error('Error generating metadata:', error);

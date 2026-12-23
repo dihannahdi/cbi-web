@@ -24,6 +24,9 @@ import {
 // Guide categories data
 interface GuideCard {
   slug: string;
+  // Full path of a published page. These guides exist in Indonesian only, so
+  // both language versions of this listing link to the same page.
+  href: string;
   title: { id: string; en: string };
   description: { id: string; en: string };
   icon: React.ReactNode;
@@ -34,6 +37,7 @@ interface GuideCard {
 const GUIDES: GuideCard[] = [
   {
     slug: "pupuk-hayati-cair",
+    href: "/id/panduan/pupuk-hayati-cair",
     title: {
       id: "Panduan Pupuk Hayati Cair",
       en: "Liquid Biofertilizer Guide",
@@ -48,6 +52,7 @@ const GUIDES: GuideCard[] = [
   },
   {
     slug: "pupuk-organik-cair",
+    href: "/id/blog/pupuk-organik-cair-panduan-lengkap",
     title: {
       id: "Panduan Pupuk Organik Cair",
       en: "Liquid Organic Fertilizer Guide",
@@ -62,6 +67,7 @@ const GUIDES: GuideCard[] = [
   },
   {
     slug: "pembenah-tanah",
+    href: "/id/blog/pembenah-tanah-panduan-lengkap-rehabilitasi",
     title: {
       id: "Panduan Pembenah Tanah",
       en: "Soil Conditioner Guide",
@@ -76,6 +82,7 @@ const GUIDES: GuideCard[] = [
   },
   {
     slug: "asam-humat-cair",
+    href: "/id/blog/panduan-lengkap-asam-humat",
     title: {
       id: "Panduan Asam Humat Cair",
       en: "Liquid Humic Acid Guide",
@@ -90,6 +97,7 @@ const GUIDES: GuideCard[] = [
   },
   {
     slug: "bio-pestisida",
+    href: "/id/blog/apa-itu-bio-pestisida-pengertian-jenis-dan-manfaat",
     title: {
       id: "Panduan Bio Pestisida",
       en: "Biopesticide Guide",
@@ -104,6 +112,7 @@ const GUIDES: GuideCard[] = [
   },
   {
     slug: "distributor-pupuk-organik",
+    href: "/id/blog/cara-menjadi-distributor-pupuk-organik-cair-resmi",
     title: {
       id: "Cara Jadi Distributor Pupuk",
       en: "Become a Fertilizer Distributor",
@@ -194,7 +203,7 @@ export default async function PanduanIndexPage({
 
       {/* Hero */}
       <HeroSectionGeneral
-        imgUrl="/images/hero/panduan-hero.webp"
+        imgUrl="/og-image.jpg"
         title={<h1 className="text-3xl lg:text-5xl font-bold text-center">{pageTitle}</h1>}
         category={pageSubtitle}
       />
@@ -220,7 +229,7 @@ export default async function PanduanIndexPage({
             {GUIDES.map((guide) => (
               <Link
                 key={guide.slug}
-                href={`/${lang}/panduan/${guide.slug}`}
+                href={guide.href}
                 className="group block bg-white rounded-xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-100"
               >
                 <div

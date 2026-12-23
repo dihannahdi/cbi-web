@@ -177,11 +177,11 @@ const getIconComponent = (iconName: string) => {
 // Get product hero image based on slug (fallback)
 function getProductHeroImage(slug: string): string {
   const heroImages: Record<string, string> = {
-    "rajabio-pupuk-organik-cair": "/product SKU/Rajabio/e-brochure Rajabio-page-0007.jpg",
-    "floraone-pupuk-hayati": "/product SKU/Floraone/e-brochure Flora One-page-0002.jpg",
-    "biokiller-insektisida-hayati": "/product SKU/Biokiller/e-brochure Bioo Killer-page-0012.jpg",
-    "simbios-pupuk-hayati-cair": "/product SKU/Simbios/e-brochure Simbios-page-0017.jpg",
-    "floraone-pupuk-hayati-padat": "/product SKU/Floraone/e-brochure Flora One-page-0003.jpg",
+    "rajabio-pupuk-organik-cair": "/products/rajabio/rajabio-hero.webp",
+    "floraone-pupuk-hayati": "/products/floraone/floraone-hero.webp",
+    "biokiller-insektisida-hayati": "/products/biokiller/biokiller-cover.webp",
+    "simbios-pupuk-hayati-cair": "/products/simbios/simbios-cover.webp",
+    "floraone-pupuk-hayati-padat": "/products/floraone-padat/floraone-padat-mockup.webp",
     "blackturbo-asam-humat-cair": "/Cover Black Turbo.webp",
     "biojagat-pupuk-hayati-cair": "/products/rajabio/rajabio-cover.webp",
     "biokalsi-dolomit-pembenah-tanah": "/dolomit-biokalsi-mockup.png",
@@ -194,11 +194,11 @@ function getProductHeroImage(slug: string): string {
 // Get product main image based on slug (fallback)
 function getProductMainImage(slug: string): string {
   const productImages: Record<string, string> = {
-    "rajabio-pupuk-organik-cair": "/product SKU/Rajabio/e-brochure Rajabio-page-0001.jpg",
-    "floraone-pupuk-hayati": "/product SKU/Floraone/e-brochure Flora One-page-0001.jpg",
-    "biokiller-insektisida-hayati": "/product SKU/Biokiller/e-brochure Bioo Killer-page-0001.jpg",
-    "simbios-pupuk-hayati-cair": "/product SKU/Simbios/e-brochure Simbios-page-0001.jpg",
-    "floraone-pupuk-hayati-padat": "/product SKU/Floraone/e-brochure Flora One-page-0001.jpg",
+    "rajabio-pupuk-organik-cair": "/products/rajabio/rajabio-mockup.webp",
+    "floraone-pupuk-hayati": "/products/floraone/floraone-mockup.webp",
+    "biokiller-insektisida-hayati": "/products/biokiller/biokiller-cover.webp",
+    "simbios-pupuk-hayati-cair": "/products/simbios/simbios-cover.webp",
+    "floraone-pupuk-hayati-padat": "/products/floraone-padat/floraone-padat-mockup.webp",
     "blackturbo-asam-humat-cair": "/mockup-black-turbo (1).png",
     "biojagat-pupuk-hayati-cair": "/products/rajabio/rajabio-cover.webp",
     "biokalsi-dolomit-pembenah-tanah": "/dolomit-biokalsi-mockup.png",

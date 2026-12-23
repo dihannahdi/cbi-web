@@ -273,9 +273,9 @@ export async function generateMetadata({
       locale: lang === 'en' ? 'en_US' : 'id_ID',
       type: 'website',
       images: [{
-        url: `${SITE_CONFIG.url}/mockup-flora-one-padat.png`,
+        url: `${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`,
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: data.name + " - " + data.subtitle,
       }],
     },
@@ -283,7 +283,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [`${SITE_CONFIG.url}/mockup-flora-one-padat.png`],
+      images: [`${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`],
     },
     alternates: {
       canonical: `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/floraone-pupuk-hayati-padat`,
@@ -365,7 +365,7 @@ export default async function FloraOneProductPage({
       '@id': `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/floraone-pupuk-hayati-padat#product`,
       name: `${data.name} - ${data.subtitle}`,
       description: data.description,
-      image: `${SITE_CONFIG.url}/mockup-flora-one-padat.png`,
+      image: `${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`,
       brand: {
         '@type': 'Brand',
         name: 'FLORAONE',
@@ -390,7 +390,7 @@ export default async function FloraOneProductPage({
     // ImageObject Schema for Product Images - Google Image License Metadata
     // Fixes GSC issue: "Missing field 'acquireLicensePage'" and "Missing field 'creator'"
     generateImageObjectSchema({
-      url: '/mockup-flora-one-padat.png',
+      url: '/products/floraone-padat/floraone-padat-mockup.webp',
       name: `FLORAONE - ${lang === 'id' ? 'Pupuk Hayati Padat' : 'Solid Biofertilizer'}`,
       caption: lang === 'id' 
         ? 'FLORAONE Pupuk Hayati Padat - 5 Mikroba Benefisial Aktif'

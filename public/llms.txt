@@ -621,7 +621,7 @@ TRUSTWORTHINESS:
 name: PT Centra Biotech Indonesia
 alternateName: [CBI, Centra Biotech, Centra Biotech Indonesia]
 url: https://www.centrabiotechindonesia.com
-logo: https://www.centrabiotechindonesia.com/logo.png
+logo: https://www.centrabiotechindonesia.com/logo-mark.png
 foundingDate: 2011
 address:
   @type: PostalAddress

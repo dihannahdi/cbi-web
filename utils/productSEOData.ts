@@ -85,7 +85,7 @@ export const COMPANY_DATA = {
   name: 'PT Centra Biotech Indonesia',
   legalName: 'PT. Centra Biotech Indonesia',
   url: SITE_CONFIG.url,
-  logo: `${SITE_CONFIG.url}/centra-biotech-logo.png`,
+  logo: `${SITE_CONFIG.url}/logo-mark.png`,
   address: {
     streetAddress: 'Sawahan RT 02 RW 07 Pasungan, Ceper',
     addressLocality: 'Klaten',
@@ -170,7 +170,7 @@ export const LESOS_ORGANIC_CERTIFICATION = {
 export const FLORAONE_PADAT_SEO: EnterpriseProductData = {
   name: 'FLORAONE Pupuk Hayati Padat',
   description: 'Pupuk hayati organik premium mengandung konsorsium mikroba unggul (Rhizobium sp., Azotobacter sp., Trichoderma sp., Aspergillus sp., Pseudomonas sp.) untuk meningkatkan kesuburan tanah dan produktivitas tanaman. Bersertifikat Kementan RI & SNI 6729:2016 untuk pertanian organik berkelanjutan.',
-  image: '/mockup-flora-one-padat.png',
+  image: '/products/floraone-padat/floraone-padat-mockup.webp',
   url: '/id/produk-layanan/pertanian/floraone-pupuk-hayati-padat',
   sku: 'CBI-FLO-PADAT-001',
   mpn: 'FLORAONE-SOLID-5KG',
@@ -195,7 +195,7 @@ export const FLORAONE_PADAT_SEO: EnterpriseProductData = {
 export const FLORAONE_CAIR_SEO: EnterpriseProductData = {
   name: 'FLORAONE Pupuk Hayati Cair',
   description: 'Pupuk hayati organik cair dengan konsorsium mikroba unggul untuk aplikasi semprot daun dan fertigasi. Meningkatkan penyerapan nutrisi dan ketahanan tanaman terhadap penyakit. Bersertifikat Kementan RI.',
-  image: '/mockup-flora-one-cair.png',
+  image: '/products/floraone/floraone-mockup.webp',
   url: '/id/produk-layanan/pertanian/floraone-pupuk-hayati',
   sku: 'CBI-FLO-CAIR-001',
   mpn: 'FLORAONE-LIQUID-1L',
@@ -227,7 +227,7 @@ export const BIOJAGAT_SEO: EnterpriseProductData = {
   // never names Azotobacter/Bacillus or a nitrogen-fixing/phosphate-solubilizing
   // function. Description reworded to match; see additionalProperty note below.
   description: 'Pupuk hayati cair dengan konsorsium mikroorganisme bermanfaat untuk meningkatkan efisiensi pemupukan dan kesuburan tanah secara alami. Cocok untuk semua jenis tanaman.',
-  image: '/mockup-biojagat.png',
+  image: '/products/biojagat/biojagat-mockup.png',
   url: '/id/produk-layanan/pertanian/biojagat-pupuk-hayati-cair',
   sku: 'CBI-BJG-001',
   mpn: 'BIOJAGAT-1L',
@@ -257,7 +257,7 @@ export const SIMBIOS_SEO: EnterpriseProductData = {
   // authoritative source for a Simbios composition claim could be found, so
   // per project rule NO composition claim about Simbios is made here at all.
   description: 'Pupuk hayati premium dengan teknologi bio-aktivasi, mengandung konsorsium mikroorganisme penambat nitrogen, pelarut fosfat, dan penyedia kalium. Terbukti melalui uji RAE (Relative Agronomic Effectiveness) independen mencapai 122% efektivitas pada tanaman padi.',
-  image: '/mockup-simbios.png',
+  image: '/products/simbios/simbios-cover.webp',
   url: '/id/produk-layanan/pertanian/simbios-pupuk-hayati',
   sku: 'CBI-SIM-001',
   mpn: 'SIMBIOS-5KG',
@@ -281,7 +281,7 @@ export const RAJABIO_SEO: EnterpriseProductData = {
   // material, and never mentions KTK/CEC or slow-release for this SKU.
   // Reworded to match what the live page actually says.
   description: 'Pupuk organik cair (POC) premium yang diformulasikan dari bahan alami pilihan menggunakan teknologi fermentasi modern. Mengandung C-Organik tinggi (>10%) yang efektif memupuk tanah, meningkatkan ketahanan tanaman terhadap hama dan penyakit, serta terbukti meningkatkan hasil panen hingga 40%.',
-  image: '/mockup-rajabio.png',
+  image: '/products/rajabio/rajabio-mockup.webp',
   url: '/id/produk-layanan/pertanian/rajabio-pupuk-organik',
   sku: 'CBI-RJB-001',
   mpn: 'RAJABIO-25KG',
@@ -312,7 +312,7 @@ export const RAJABIO_SEO: EnterpriseProductData = {
 export const BIOKILLER_SEO: EnterpriseProductData = {
   name: 'BIO KILLER Insektisida Hayati',
   description: 'Insektisida hayati berbahan aktif Beauveria bassiana dan Metarhizium anisopliae untuk pengendalian hama secara biologis. Aman untuk lingkungan, tidak meninggalkan residu pada hasil panen, dan ramah musuh alami.',
-  image: '/mockup-biokiller.png',
+  image: '/products/biokiller/biokiller-cover.webp',
   url: '/id/produk-layanan/pertanian/biokiller-insektisida-hayati',
   sku: 'CBI-BKL-001',
   mpn: 'BIOKILLER-1L',
@@ -342,7 +342,7 @@ export const BLACKTURBO_SEO: EnterpriseProductData = {
   // with 81.04% solubility and never mentions fulvic acid or a leonardite
   // source. See additionalProperty note below for the fulvic-acid removal.
   description: 'Asam humat berkualitas tinggi (52,37%) untuk meningkatkan kapasitas tukar kation (KTK) tanah, memperbaiki struktur tanah, dan meningkatkan efisiensi penyerapan pupuk. Ideal sebagai soil conditioner.',
-  image: '/mockup-blackturbo.png',
+  image: '/products/blackturbo/blackturbo-mockup.webp',
   url: '/id/produk-layanan/pertanian/blackturbo-asam-humat',
   sku: 'CBI-BLT-001',
   mpn: 'BLACKTURBO-1L',
@@ -370,7 +370,7 @@ export const BLACKTURBO_SEO: EnterpriseProductData = {
 export const BIOKALSI_SEO: EnterpriseProductData = {
   name: 'BIOKALSI Dolomit',
   description: 'Dolomit berkualitas tinggi dengan kandungan kalsium dan magnesium untuk menetralisir pH tanah asam, menyediakan unsur hara sekunder Ca dan Mg, serta memperbaiki struktur tanah. Proses khusus untuk kehalusan optimal.',
-  image: '/mockup-biokalsi.png',
+  image: '/dolomit-biokalsi-mockup.png',
   url: '/id/produk-layanan/pertanian/biokalsi-dolomit',
   sku: 'CBI-BKS-001',
   mpn: 'BIOKALSI-25KG',

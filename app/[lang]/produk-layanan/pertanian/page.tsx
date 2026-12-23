@@ -97,7 +97,7 @@ export async function generateMetadata({
 
   const imageUrl = data.headline?.image?.url
     ? getImageUrl(data.headline.image.url)
-    : `${SITE_CONFIG.url}/images/og-agriculture.jpg`;
+    : `${SITE_CONFIG.url}/og-image.jpg`;
 
   // Always normalized: the CMS titleTag often already ends with a
   // (sometimes truncated) brand suffix, which would otherwise double up
