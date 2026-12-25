@@ -15,7 +15,7 @@ import { existsSync } from 'fs';
  * treat this file as a durable lead-tracking store.
  *
  * The DURABLE source of truth for WhatsApp lead counts is the GA4 event
- * `whatsapp_button_click` (GA4 property G-QQ90XL5KS5), fired client-side
+ * `whatsapp_button_click` (GA4 property G-16L2MWL33B), fired client-side
  * directly to Google Analytics in lib/whatsapp-analytics.ts — it does not
  * depend on this file or this server at all. See
  * scripts/gsc-sheets-monitor/monthly_report.py (get_whatsapp_leads_ga4_monthly

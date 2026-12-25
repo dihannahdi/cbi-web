@@ -125,3 +125,6 @@ scripts/strapi-gsc-setup/test-sync.sh
 # never source.
 __pycache__/
 *.pyc
+
+# IPAL content system: generated drafts and review pages (data/ stays tracked)
+scripts/ipal-content/out/

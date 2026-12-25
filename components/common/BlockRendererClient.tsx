@@ -6,6 +6,8 @@ import {
   type BlocksContent,
 } from "@strapi/blocks-react-renderer";
 
+import WhatsAppAnalytics from "@/lib/whatsapp-analytics";
+
 const BlocksRendererClient = ({
   content,
 }: {
@@ -92,6 +94,13 @@ const BlocksRendererClient = ({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
+            // WhatsApp links written inside article bodies are CTAs too;
+            // count them like the TrackedWhatsAppButton ones.
+            onClick={
+              url.startsWith("https://wa.me/")
+                ? () => WhatsAppAnalytics.trackClick("article_body_link", { url })
+                : undefined
+            }
             className="text-green-600 underline decoration-green-400/50 underline-offset-2 transition-colors hover:text-green-700 hover:decoration-green-600"
           >
             {children}

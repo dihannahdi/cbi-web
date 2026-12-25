@@ -21,6 +21,7 @@ export interface ArticleDetail {
   title: string;
   type: string;
   publishedAt: string;
+  updatedAt?: string;
   content: any;
   image: Image;
   author: Author;

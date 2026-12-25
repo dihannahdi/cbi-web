@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   legalName: 'PT Centra Biotech Indonesia',
   tagline: "Indonesia's Leading Agro-Biotech Innovation & Manufacturing Hub",
   taglineId: 'Pusat Inovasi & Manufaktur Agro-Bioteknologi Terdepan di Indonesia',
-  description: "Indonesia's Leading Agro-Biotech Innovation & Manufacturing Hub. BEST maklon (contract manufacturing) services for pupuk hayati & organik. Certified products: FLORAONE, RAJABIO, BIO KILLER, SIMBIOS. 14+ years experience. Contact: 0851 8328 4691",
+  description: "Indonesia's Leading Agro-Biotech Innovation & Manufacturing Hub. BEST maklon (contract manufacturing) services for pupuk hayati & organik. Certified products: FLORAONE, RAJABIO, BIO KILLER, SIMBIOS. 14+ years experience. Contact: 0851 9621 4187",
   descriptionId: 'Pusat Inovasi & Manufaktur Agro-Bioteknologi Terdepan di Indonesia. Layanan MAKLON PUPUK HAYATI & ORGANIK terbaik dengan kapasitas produksi besar. Produk bersertifikat Kementan: FLORAONE, RAJABIO, BIO KILLER, SIMBIOS. 14+ tahun pengalaman.',
   
   // Value Propositions
@@ -47,11 +47,30 @@ export const SITE_CONFIG = {
   timezone: 'Asia/Jakarta',
   
   // Social media
-  twitter: '@CentraBiotech',
-  facebook: 'https://facebook.com/centrabiotech',
-  instagram: 'https://instagram.com/centrabiotech',
+  // These feed the Organization/LocalBusiness `sameAs` arrays, which Google uses
+  // to corroborate the brand entity. A sameAs URL that 404s is worse than an
+  // absent one, so every value here must resolve to a live, first-party profile.
+  // Verified 2026-09-15 with a Googlebot user-agent:
+  //   youtube.com/@centrabiotechindonesia   200 "Centra Biotech Indonesia"
+  //   instagram.com/centrabiotechindonesia  200 "Pabrik Pupuk Organik & Hayati"
+  //   facebook.com/centrabiotech.id         200 "Centra Biotech" (the business
+  //                                         Page, confirmed by the owner 2026-09-15;
+  //                                         og:url echoes /centrabiotech.id/)
+  // Do NOT use facebook.com/centra.biotech here: it also returns 200, but its
+  // title carries Facebook's personal-profile shell ("... - Facebook, Connect
+  // with friends"), so it is a personal profile, not the Organization's Page.
+  // The previous @centrabiotech YouTube handle and the x.com/CentraBiotech
+  // account both returned 404 - do not reintroduce them without re-checking.
+  // `twitter` is intentionally empty: it feeds only the twitter:creator /
+  // twitter:site card tags (never sameAs), and CBI has no live X account.
+  twitter: '',
+  facebook: 'https://www.facebook.com/centrabiotech.id',
+  // Unverified: LinkedIn returns 403 to non-browser clients, so neither this
+  // handle nor the `pt-centra-biotech-indonesia` variant found elsewhere in the
+  // repo could be confirmed. Left as-is pending a manual check in a browser.
   linkedin: 'https://linkedin.com/company/centrabiotech',
-  youtube: 'https://youtube.com/@centrabiotech',
+  youtube: 'https://www.youtube.com/@centrabiotechindonesia',
+  instagram: 'https://www.instagram.com/centrabiotechindonesia',
   
   // Contact information - UPDATED
   email: 'centrabiotech.id@gmail.com',
@@ -179,7 +198,7 @@ export const SITE_CONFIG = {
   yandexVerification: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || '',
   
   // Analytics
-  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID || 'G-QQ90XL5KS5',
+  googleAnalyticsId: process.env.NEXT_PUBLIC_GA_ID || 'G-16L2MWL33B',
   googleTagManagerId: process.env.NEXT_PUBLIC_GTM_ID || '',
   
   // Founder/Author info for articles
@@ -561,9 +580,39 @@ export function truncateTitle(title: string, maxLength: number = 60): string {
   
   const truncated = title.substring(0, maxLength);
   const lastSpace = truncated.lastIndexOf(' ');
-  
+
   // Truncate at word boundary and add ellipsis if needed
-  return lastSpace > 20 ? truncated.substring(0, lastSpace) : truncated.substring(0, maxLength - 3) + '...';
+  const cut = lastSpace > 20
+    ? truncated.substring(0, lastSpace)
+    : truncated.substring(0, maxLength - 3) + '...';
+
+  return trimDanglingConnector(cut);
+}
+
+/**
+ * Cutting at a word boundary can leave the title ending on a connector that
+ * now joins nothing: "Solusi Kualitas Air Tambak Bandeng - Jernih &" renders
+ * in the SERP exactly like that, ampersand and all. Observed on the solution
+ * pages under /produk-layanan/solusi/<code> on 2026-09-15.
+ *
+ * Strips one or more trailing separators and dangling conjunctions. Leaves a
+ * trailing "..." alone, since that is a deliberate ellipsis from the caller.
+ */
+function trimDanglingConnector(value: string): string {
+  if (value.endsWith('...')) return value;
+
+  // Repeated because a cut can leave a stack, e.g. "Panen &," or "Jernih -".
+  let out = value.trimEnd();
+  for (let i = 0; i < 3; i++) {
+    const next = out
+      .replace(/[\s,;:\-–—|&+/]+$/u, '')
+      .replace(/\s+(dan|atau|and|or|untuk|for|with|dengan|de)$/iu, '')
+      .trimEnd();
+    if (next === out) break;
+    out = next;
+  }
+
+  return out;
 }
 
 // Brand aliases that may already appear as a trailing "site name" suffix on
@@ -584,19 +633,38 @@ function isBrandFragment(tail: string): boolean {
   return BRAND_SUFFIX_ALIASES.some((alias) => alias.toLowerCase().startsWith(tailLower));
 }
 
-// Strips ONE trailing brand suffix, whether pipe-delimited ("Foo | Centra
-// Biotech") or dash-delimited ("Foo - Centra Biotech Indonesia"). Pipe is
-// checked first since it is the layout's own separator; dash is a distinct,
-// separately-observed defect flavor (see dictionaries' `seo.*Title` entries).
+// Strips ONE trailing brand suffix, whichever separator it hangs off:
+// pipe ("Foo | Centra Biotech"), spaced hyphen ("Foo - Centra Biotech
+// Indonesia"), em-dash, or en-dash. Each flavor was observed separately in
+// live output; see the separator list inside for the em-dash evidence.
 function stripTrailingBrandFragment(title: string): string {
-  const pipeIdx = title.lastIndexOf('|');
-  if (pipeIdx !== -1 && isBrandFragment(title.slice(pipeIdx + 1).trim())) {
-    return title.slice(0, pipeIdx).trim();
+  // Separators a brand suffix can hang off, longest first so that " - " is
+  // tested before a bare "-" would ever be considered.
+  //
+  // The em-dash and en-dash entries were added 2026-09-15. Without them the
+  // solution-code pages under /produk-layanan/solusi/<code> shipped the brand
+  // TWICE, because their CMS titles end with an em-dash brand suffix that this
+  // function did not recognise, so the layout template appended the brand
+  // again. Measured on 3 of 12 sampled live pages:
+  //   "Solusi Benih Padi Kuat & Tumbuh Seragam - CBI | CBI"
+  //   "Solusi Anti Busuk Batang & Busuk Buah Kakao - CBI | CBI"
+  // (shown here with plain hyphens; the live titles use U+2014.)
+  // That is roughly 70 of the 292 solution URLs in sitemap-products.xml.
+  // The 3rd and 4th entries are U+2014 (em-dash) and U+2013 (en-dash) as
+  // literal characters. They are DATA here - the exact bytes a CMS title uses
+  // before its brand suffix - not prose, so CLAUDE.md's no-em-dash rule does
+  // not apply. Keep them literal: an escape form gets normalised back to the
+  // character on edit anyway, and a mismatch would silently reopen the bug.
+  const separators = [' - ', '|', '—', '–'];
+
+  for (const sep of separators) {
+    const idx = title.lastIndexOf(sep);
+    if (idx === -1) continue;
+    if (isBrandFragment(title.slice(idx + sep.length).trim())) {
+      return title.slice(0, idx).trim();
+    }
   }
-  const dashIdx = title.lastIndexOf(' - ');
-  if (dashIdx !== -1 && isBrandFragment(title.slice(dashIdx + 3).trim())) {
-    return title.slice(0, dashIdx).trim();
-  }
+
   return title;
 }
 

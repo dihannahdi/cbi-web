@@ -80,7 +80,7 @@ const WHATSAPP_MESSAGE_ID = "Halo, saya tertarik dengan produk FLORA ONE Pupuk H
 const WHATSAPP_MESSAGE_EN = "Hello, I'm interested in FLORA ONE Biological Fertilizer. Please provide more information.";
 
 const EXTERNAL_LINKS = {
-  brochure: "https://docs.centrabiotechindonesia.com/uploads/e_brochure_Flora_One_5c10673502.pdf",
+  brochure: "https://docs.centrabiotechindonesia.com/uploads/e_brochure_Flora_One_2026_c08144ef68.pdf",
   certificate: "https://docs.centrabiotechindonesia.com/uploads/SK_FLORAONE_CAIR_2021_1a03348484.pdf",
   testReportRice: "https://docs.centrabiotechindonesia.com/uploads/Lap_Uji_Efektifitas_FloraOne_Cair_Padi_Oct_2011.pdf",
   testReportSugarcane: "https://docs.centrabiotechindonesia.com/uploads/Lap_Uji_Efektifitas_FloraOne_Padat_Tebu_Feb_2020.pdf",
@@ -380,17 +380,14 @@ export default async function FloraOnePage({
         "name": "Centra Biotech Indonesia",
         "@id": `${SITE_CONFIG.url}/#brand`
       },
+      // Bare @id reference to the single canonical Organization emitted by
+      // app/layout.tsx on every page. Previously redefined name/logo/sameAs
+      // here (with a non-existent /images/logo/centra-biotech-logo.png and
+      // dead facebook.com/instagram.com/youtube.com/@centrabiotech URLs
+      // already replaced in SITE_CONFIG) -- a second, conflicting
+      // description of the same #organization entity.
       "manufacturer": {
-        "@type": "Organization",
-        "@id": `${SITE_CONFIG.url}/#organization`,
-        "name": "PT. Centra Biotech Indonesia",
-        "url": SITE_CONFIG.url,
-        "logo": `${SITE_CONFIG.url}/images/logo/centra-biotech-logo.png`,
-        "sameAs": [
-          "https://www.facebook.com/centrabiotech",
-          "https://www.instagram.com/centrabiotech",
-          "https://www.youtube.com/@centrabiotech"
-        ]
+        "@id": `${SITE_CONFIG.url}#organization`,
       },
       "category": "Biological Fertilizer",
       "additionalProperty": [
@@ -516,10 +513,7 @@ export default async function FloraOnePage({
       "description": data.description,
       "inLanguage": lang === 'id' ? "id-ID" : "en-US",
       "isPartOf": {
-        "@type": "WebSite",
-        "@id": `${SITE_CONFIG.url}/#website`,
-        "name": "Centra Biotech Indonesia",
-        "url": SITE_CONFIG.url
+        "@id": `${SITE_CONFIG.url}#website`,
       },
       "about": {
         "@type": "Product",
@@ -566,47 +560,14 @@ export default async function FloraOnePage({
         { "@type": "ListItem", "position": 6, "name": lang === 'id' ? "Tersedia cair dan padat" : "Available liquid and solid" }
       ]
     },
-    // GEO Schema 4: Organization (Brand Authority for AI Trust)
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": `${SITE_CONFIG.url}/#organization`,
-      "name": "PT Centra Biotech Indonesia",
-      "alternateName": ["Centra Biotech", "CBI", "Centra Biotech Indonesia"],
-      "url": SITE_CONFIG.url,
-      "logo": `${SITE_CONFIG.url}/images/logo/centra-biotech-logo.png`,
-      "description": lang === 'id'
-        ? "Produsen pupuk hayati dan insektisida hayati terkemuka di Indonesia sejak 2011"
-        : "Leading biological fertilizer and bio-pesticide manufacturer in Indonesia since 2011",
-      "foundingDate": "2011",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Sawahan RT 02 RW 07 Pasungan, Ceper",
-        "addressLocality": "Klaten",
-        "addressRegion": "Jawa Tengah",
-        "postalCode": "57465",
-        "addressCountry": "ID"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+62-851-9621-4187",
-        "contactType": "sales",
-        "availableLanguage": ["Indonesian", "English"]
-      },
-      "sameAs": [
-        "https://www.facebook.com/centrabiotech",
-        "https://www.instagram.com/centrabiotech",
-        "https://www.youtube.com/@centrabiotech",
-        "https://shopee.co.id/centrabiotech"
-      ],
-      "knowsAbout": [
-        "Biological Fertilizers",
-        "Organic Fertilizers", 
-        "Bio-pesticides",
-        "Agricultural Biotechnology",
-        "Contract Manufacturing"
-      ]
-    },
+    // GEO Schema 4 (Organization) removed: it redeclared #organization as a
+    // second top-level entity with a fabricated logo
+    // (/images/logo/centra-biotech-logo.png, which does not exist in
+    // public/) and dead sameAs URLs already replaced in SITE_CONFIG
+    // (facebook.com/instagram.com/youtube.com/@centrabiotech all 404).
+    // app/layout.tsx already emits the single canonical #organization on
+    // every page; a second, conflicting copy here is exactly the kind of
+    // duplicate-entity signal that confuses Google's brand resolution.
     // ImageObject Schema for Product Images - Google Image License Metadata
     // Fixes GSC issue: "Missing field 'acquireLicensePage'" and "Missing field 'creator'"
     generateImageObjectSchema({
@@ -781,7 +742,7 @@ export default async function FloraOnePage({
           </div>
 
           {/* Certification Cards Grid - 5 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {/* Kementerian Pertanian RI */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
@@ -817,20 +778,6 @@ export default async function FloraOnePage({
                 <div>
                   <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Standar SNI' : 'SNI Standard'}</h3>
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Tersertifikasi' : 'Certified'}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* KAN Accreditation */}
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image src="/Certificate Logos/KAN Logo.webp" alt="KAN Accreditation" width={128} height={128} className="object-contain group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Akreditasi KAN' : 'KAN Accreditation'}</h3>
-                  <p className="text-xs text-gray-600 mb-3">{lang === 'id' ? 'Komite Akreditasi Nasional' : 'National Accreditation Committee'}</p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Terakreditasi' : 'Accredited'}</span>
                 </div>
               </div>
             </div>

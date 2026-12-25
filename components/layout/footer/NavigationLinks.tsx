@@ -54,6 +54,7 @@ const NavigationLinks: FC<NavigationLinksProps> = ({ lang, dict }) => {
     { label: dict.nav.fishery, href: `/${lang}/produk-layanan/perikanan` },
     { label: `  ${dict.nav.perikananBiofloc}`, href: `/${lang}/produk-layanan/perikanan/biofloc` },
     { label: `  ${dict.nav.perikananUdang}`, href: `/${lang}/produk-layanan/perikanan/udang` },
+    { label: dict.nav.maklonPupuk, href: `/${lang}/maklon-pupuk` },
   ] : [
     { label: dict.nav.products, href: `/${lang}/product` },
     { label: dict.nav.agriculture, href: `/${lang}/product/agriculture` },
@@ -63,6 +64,7 @@ const NavigationLinks: FC<NavigationLinksProps> = ({ lang, dict }) => {
     { label: dict.nav.fishery, href: `/${lang}/product/fishery` },
     { label: `  ${dict.nav.perikananBiofloc}`, href: `/${lang}/produk-layanan/perikanan/biofloc` },
     { label: `  ${dict.nav.perikananUdang}`, href: `/${lang}/produk-layanan/perikanan/udang` },
+    { label: dict.nav.maklonPupuk, href: `/${lang}/maklon-pupuk` },
   ];
 
   return (

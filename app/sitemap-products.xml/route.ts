@@ -354,7 +354,7 @@ export async function GET() {
   const floraonePadatEntries = locales.map((locale) => {
     const path = '/produk-layanan/pertanian/floraone-pupuk-hayati-padat';
     const lastModified = new Date().toISOString();
-    const imageUrl = `${BASE_URL}/mockup-flora-one-padat.png`;
+    const imageUrl = `${BASE_URL}/products/floraone-padat/floraone-padat-mockup.webp`;
     
     return `
   <url>
@@ -374,7 +374,7 @@ export async function GET() {
   const biojagatEntries = locales.map((locale) => {
     const path = '/produk-layanan/pertanian/biojagat-pupuk-hayati-cair';
     const lastModified = new Date().toISOString();
-    const imageUrl = `${BASE_URL}/mockup-biojagat.png`;
+    const imageUrl = `${BASE_URL}/products/biojagat/biojagat-mockup.png`;
     
     return `
   <url>
@@ -394,7 +394,7 @@ export async function GET() {
   const blackturboEntries = locales.map((locale) => {
     const path = '/produk-layanan/pertanian/blackturbo-asam-humat-cair';
     const lastModified = new Date().toISOString();
-    const imageUrl = `${BASE_URL}/mockup-black-turbo.png`;
+    const imageUrl = `${BASE_URL}/products/blackturbo/blackturbo-mockup.webp`;
     
     return `
   <url>

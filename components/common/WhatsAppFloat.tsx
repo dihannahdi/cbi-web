@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import WhatsAppAnalytics from '@/lib/whatsapp-analytics';
 import { Locale } from '@/i18n-config';
@@ -18,6 +19,17 @@ const waTexts = {
     chat: 'Chat with us via WhatsApp',
   },
 };
+
+interface PageContext {
+  message: string;
+  source: string;
+}
+
+function readPageContext(): PageContext | null {
+  const el = document.querySelector<HTMLElement>('[data-wa-float-message]');
+  const message = el?.dataset.waFloatMessage;
+  return message ? { message, source: el.dataset.waFloatSource || 'whatsapp_float' } : null;
+}
 
 export default function WhatsAppFloat({ lang = 'id' }: { lang?: Locale }) {
   const [isVisible, setIsVisible] = useState(false);
@@ -40,14 +52,32 @@ export default function WhatsAppFloat({ lang = 'id' }: { lang?: Locale }) {
 
   const t = waTexts[lang] || waTexts.id;
   const whatsappNumber = '6285196214187';
-  const defaultMessage = encodeURIComponent(t.message);
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${defaultMessage}`;
+  const urlFor = (message: string) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  // A page can give this button its own message and tracking source by
+  // rendering an element with data-wa-float-message (IPAL articles do: their
+  // readers are wastewater contractors, not farmers asking about fertilizer).
+  // On blog pages 91% of attributed WhatsApp clicks come from this button
+  // (click log 2026-06-09..2026-10-06), so its message is what sales reads.
+  const pathname = usePathname();
+  const [pageContext, setPageContext] = useState<PageContext | null>(null);
+  useEffect(() => {
+    setPageContext(readPageContext());
+  }, [pathname]);
+  const whatsappUrl = urlFor(pageContext?.message || t.message);
 
   // Handle click tracking
-  const handleClick = () => {
-    // Track the click
-    WhatsAppAnalytics.trackClick();
-    
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    // Read again at click time in case the page content arrived after the
+    // last navigation effect; open the right message if it changed.
+    const ctx = readPageContext();
+    WhatsAppAnalytics.trackClick(ctx?.source, ctx ? { path: window.location.pathname } : undefined);
+    if ((ctx?.message ?? null) !== (pageContext?.message ?? null)) {
+      e.preventDefault();
+      window.open(urlFor(ctx?.message || t.message), '_blank', 'noopener,noreferrer');
+      setPageContext(ctx);
+    }
+
     // Log to console for verification
     console.log('WhatsApp button clicked! Total local clicks:', WhatsAppAnalytics.getLocalClickCount());
   };

@@ -79,7 +79,7 @@ export async function generateMetadata({
       locale: lang === 'en' ? 'en_US' : 'id_ID',
       type: 'website',
       images: [{
-        url: `${SITE_CONFIG.url}/images/og-career.jpg`,
+        url: `${SITE_CONFIG.url}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: lang === 'en' ? 'Career at Centra Biotech Indonesia' : 'Karir di Centra Biotech Indonesia',

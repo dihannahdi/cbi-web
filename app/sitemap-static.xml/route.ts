@@ -65,6 +65,25 @@ function createMultilingualEntry(
   return entries;
 }
 
+/**
+ * Entry for a page that exists in one locale only (no hreflang pairs, so
+ * no alternate pointing at a 404).
+ */
+function createSingleLocaleEntry(
+  localizedPath: string,
+  lastModified: string,
+  changeFrequency: string,
+  priority: string
+): string {
+  return `
+  <url>
+    <loc>${BASE_URL}${localizedPath}</loc>
+    <lastmod>${lastModified}</lastmod>
+    <changefreq>${changeFrequency}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+}
+
 export async function GET() {
   const currentDate = new Date().toISOString();
 
@@ -76,6 +95,8 @@ export async function GET() {
   ${createMultilingualEntry('/about-us', currentDate, 'monthly', '0.8')}
   ${createMultilingualEntry('/contact', currentDate, 'monthly', '0.7')}
   ${createMultilingualEntry('/produk-layanan', currentDate, 'weekly', '0.8')}
+  ${createMultilingualEntry('/maklon-pupuk', currentDate, 'monthly', '0.9')}
+  ${createSingleLocaleEntry('/id/cek-hasil-lab-ipal', currentDate, 'monthly', '0.9')}
   ${createMultilingualEntry('/produk-layanan/pertanian', currentDate, 'weekly', '0.9')}
   ${createMultilingualEntry('/produk-layanan/peternakan', currentDate, 'weekly', '0.9')}
   ${createMultilingualEntry('/produk-layanan/perikanan', currentDate, 'weekly', '0.9')}

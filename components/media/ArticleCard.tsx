@@ -10,8 +10,12 @@ import { Dictionary } from "@/dictionaries";
 // Default branded image for articles without images
 const DEFAULT_ARTICLE_IMAGE = "/og-image.jpg";
 
+export type ArticleCardData = Pick<ArticleItem, "id" | "title" | "shortDescription" | "slug" | "publishedAt" | "type"> & {
+  image?: Pick<ArticleItem["image"], "url" | "alternativeText" | "width" | "height"> | null;
+};
+
 interface ArticleCardProps {
-  articleItemData: ArticleItem;
+  articleItemData: ArticleCardData;
   lang?: Locale;
   dict?: Dictionary;
 }

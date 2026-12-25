@@ -61,7 +61,7 @@ const WHATSAPP_MESSAGE_ID = "Halo, saya tertarik dengan produk RAJABIO Pupuk Org
 const WHATSAPP_MESSAGE_EN = "Hello, I'm interested in RAJABIO Liquid Organic Fertilizer. Please provide more information.";
 
 const EXTERNAL_LINKS = {
-  brochure: "https://backend.centrabiotechindonesia.com/uploads/e_brochure_Rajabio_0a91d17adf.pdf",
+  brochure: "https://backend.centrabiotechindonesia.com/uploads/e_brochure_Rajabio_2026_12c864425f.pdf",
   certificate: "https://backend.centrabiotechindonesia.com/uploads/SK_RAJABIO_9ec75a4ec2.pdf",
   inaproc: "https://katalog.inaproc.id/search?keyword=rajabio&page=1",
   shopee: "https://shopee.co.id/Rajabio-Pupuk-Cair-Organik-Nutrisi-Lengkap-i.1083634538.23485056818",
@@ -515,7 +515,7 @@ export default async function RajabioProductPage({
         {/* Watermark Logo like VisionMissionSection */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 opacity-[0.03]">
           <Image
-            src="/logo-cbi.png"
+            src="/logo-mark.png"
             alt=""
             fill
             className="object-contain brightness-0"

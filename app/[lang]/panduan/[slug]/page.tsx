@@ -86,7 +86,7 @@ const PILLAR_CONTENT: Record<string, PillarContent> = {
     metaTitle: "Pupuk Hayati Cair: Panduan Lengkap 2026 | Centra Biotech Indonesia",
     metaDescription: "Pelajari semua tentang pupuk hayati cair: pengertian, jenis, cara kerja, manfaat, dosis, dan rekomendasi produk terbaik. Panduan lengkap dari ahli mikrobiologi pertanian.",
     keywords: ["pupuk hayati cair", "pupuk hayati cair terbaik", "jual pupuk hayati cair", "dosis pupuk hayati cair", "manfaat pupuk hayati cair", "cara aplikasi pupuk hayati cair"],
-    heroImage: "/images/pillar/pupuk-hayati-cair-hero.webp",
+    heroImage: "/og-image.jpg",
     introduction: `
       <p class="text-lg leading-relaxed">
         <strong>Pupuk hayati cair</strong> adalah pupuk yang mengandung mikroorganisme bermanfaat dalam bentuk cair, 
@@ -254,13 +254,13 @@ const PILLAR_CONTENT: Record<string, PillarContent> = {
         name: "BIOJAGAT - Pupuk Hayati Cair Premium",
         slug: "/id/produk-layanan/pertanian/biojagat-pupuk-hayati-cair",
         description: "Pupuk hayati cair dengan 9+ jenis mikroba bermanfaat untuk semua jenis tanaman",
-        image: "/images/products/biojagat-product.webp",
+        image: "/products/biojagat/biojagat-mockup.png",
       },
       {
         name: "SIMBIOS - Pupuk Hayati Padat",
         slug: "/id/produk-layanan/pertanian/simbios-pupuk-hayati",
         description: "Versi padat dengan teknologi mikroenkapsulasi untuk aplikasi tanah",
-        image: "/images/products/simbios-product.webp",
+        image: "/products/simbios/simbios-cover.webp",
       },
     ],
     relatedArticles: [
@@ -339,8 +339,8 @@ export async function generateMetadata({
     alternates: {
       canonical: `${SITE_CONFIG.url}/${lang}/panduan/${slug}`,
       languages: {
-        id: `${SITE_CONFIG.url}/id/panduan/${slug}`,
-        en: `${SITE_CONFIG.url}/en/panduan/${slug}`,
+        // Guides are published in one language each; list only the real page.
+        [lang]: `${SITE_CONFIG.url}/${lang}/panduan/${slug}`,
       },
     },
     openGraph: {
@@ -424,7 +424,7 @@ export default async function PillarPage({
 
       {/* Hero Section */}
       <HeroSectionGeneral
-        imgUrl={content.heroImage || "/images/default-hero.webp"}
+        imgUrl={content.heroImage || "/og-image.jpg"}
         title={<h1 className="text-3xl lg:text-5xl font-bold text-center">{content.title}</h1>}
         category={content.subtitle}
       />

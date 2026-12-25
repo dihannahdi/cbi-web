@@ -16,7 +16,11 @@ export const WHATSAPP_NUMBER = "6285196214187";
  */
 export type WhatsAppSource =
   | "whatsapp_float"
+  | "whatsapp_float_ipal"
+  | "ipal_lab_checker"
   | "article_cta"
+  | "article_cta_ipal"
+  | "article_body_link"
   | "related_product"
   | "agriculture_products"
   | "contact_address"

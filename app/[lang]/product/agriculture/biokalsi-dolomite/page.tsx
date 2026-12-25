@@ -13,5 +13,5 @@ export default async function BiokalsiDolomitePage({
   params: Promise<{ lang: Locale }> 
 }) {
   const { lang } = await params;
-  redirect(`/${lang}/produk-layanan/pertanian/biokalsi-dolomit`);
+  redirect(`/${lang}/produk-layanan/pertanian/biokalsi-dolomit-pembenah-tanah`);
 }

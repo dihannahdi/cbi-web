@@ -42,7 +42,18 @@ export async function generateMetadata({
 
   const isId = lang === "id";
   const url = `${SITE_CONFIG.url}/${lang}/produk-layanan/solusi/${code}`;
-  const rawTitle = `${solution.solution} — CBI ${solution.brand}`;
+  // Do NOT hardcode "CBI" in front of solution.brand. normalizeSeoTitle below
+  // appends the site brand exactly once at the end, so a vendor prefix here
+  // shipped it twice: "Solusi ... - CBI SeedStart Padi | CBI". solution.brand
+  // holds the bare product-line name ("SeedStart Padi", "SoilBalance
+  // MetanoPadi"), never the company name, so it reads correctly on its own.
+  // Measured on the prerendered output 2026-09-15: 11 of the 145 solution
+  // titles carried the brand twice for this reason. The other doubled titles
+  // had an empty solution.brand and are handled upstream by the em-dash case
+  // in stripTrailingBrandFragment (utils/seo.ts).
+  const rawTitle = solution.brand
+    ? `${solution.solution} - ${solution.brand}`
+    : solution.solution;
   // Normalized: many of the 145 catalog titles run well past 60 chars raw
   // (up to 149), which Google rewrites anyway. normalizeSeoTitle trims the
   // topic at a word boundary and appends the brand exactly once.

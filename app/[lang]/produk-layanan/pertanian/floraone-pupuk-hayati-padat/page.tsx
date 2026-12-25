@@ -273,9 +273,9 @@ export async function generateMetadata({
       locale: lang === 'en' ? 'en_US' : 'id_ID',
       type: 'website',
       images: [{
-        url: `${SITE_CONFIG.url}/mockup-flora-one-padat.png`,
+        url: `${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`,
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: data.name + " - " + data.subtitle,
       }],
     },
@@ -283,7 +283,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [`${SITE_CONFIG.url}/mockup-flora-one-padat.png`],
+      images: [`${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`],
     },
     alternates: {
       canonical: `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/floraone-pupuk-hayati-padat`,
@@ -365,7 +365,7 @@ export default async function FloraOneProductPage({
       '@id': `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/floraone-pupuk-hayati-padat#product`,
       name: `${data.name} - ${data.subtitle}`,
       description: data.description,
-      image: `${SITE_CONFIG.url}/mockup-flora-one-padat.png`,
+      image: `${SITE_CONFIG.url}/products/floraone-padat/floraone-padat-mockup.webp`,
       brand: {
         '@type': 'Brand',
         name: 'FLORAONE',
@@ -390,7 +390,7 @@ export default async function FloraOneProductPage({
     // ImageObject Schema for Product Images - Google Image License Metadata
     // Fixes GSC issue: "Missing field 'acquireLicensePage'" and "Missing field 'creator'"
     generateImageObjectSchema({
-      url: '/mockup-flora-one-padat.png',
+      url: '/products/floraone-padat/floraone-padat-mockup.webp',
       name: `FLORAONE - ${lang === 'id' ? 'Pupuk Hayati Padat' : 'Solid Biofertilizer'}`,
       caption: lang === 'id' 
         ? 'FLORAONE Pupuk Hayati Padat - 5 Mikroba Benefisial Aktif'
@@ -542,7 +542,7 @@ export default async function FloraOneProductPage({
           </div>
 
           {/* Certification Cards Grid - All Visible */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {/* Kementerian Pertanian RI */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
@@ -610,33 +610,6 @@ export default async function FloraOneProductPage({
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500">
                     <BadgeCheck className="h-3 w-3" />
                     {lang === 'id' ? 'Tersertifikasi' : 'Certified'}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* KAN Accreditation */}
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image
-                    src="/Certificate Logos/KAN Logo.webp"
-                    alt="KAN Accreditation"
-                    width={128}
-                    height={128}
-                    className="object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">
-                    {lang === 'id' ? 'Akreditasi KAN' : 'KAN Accreditation'}
-                  </h3>
-                  <p className="text-xs text-gray-600 mb-3">
-                    {lang === 'id' ? 'Komite Akreditasi Nasional' : 'National Accreditation Committee'}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                    <BadgeCheck className="h-3 w-3" />
-                    {lang === 'id' ? 'Terakreditasi' : 'Accredited'}
                   </span>
                 </div>
               </div>

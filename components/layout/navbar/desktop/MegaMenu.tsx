@@ -4,6 +4,7 @@ import {
   Sprout,
   Beef,
   Fish,
+  Factory,
   LayoutGrid,
   ArrowRight,
   HelpCircle,
@@ -75,6 +76,14 @@ export const MegaMenu: FC<MegaMenuProps> = ({
         { title: dict.nav.perikananBiofloc, href: `/${lang}/produk-layanan/perikanan/biofloc` },
         { title: dict.nav.perikananUdang, href: `/${lang}/produk-layanan/perikanan/udang` },
       ],
+    },
+    {
+      icon: Factory,
+      title: dict.nav.maklonPupuk,
+      href: `/${lang}/maklon-pupuk`,
+      description: isId
+        ? "Produksi pupuk dengan merek Anda sendiri"
+        : "Fertilizer manufacturing under your own brand",
     },
   ];
 
@@ -184,7 +193,7 @@ export const MegaMenu: FC<MegaMenuProps> = ({
         <Link
           href={`/${lang}/contact`}
           onClick={onNavigate}
-          className="group flex items-center gap-3 rounded-xl border border-dashed border-stone-200 p-3 transition-colors hover:border-green-300 hover:bg-green-50"
+          className="group flex items-center gap-3 rounded-xl border border-dashed border-stone-200 p-3 sm:col-span-2 transition-colors hover:border-green-300 hover:bg-green-50"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-lime-100 text-lime-700">
             <HelpCircle className="h-5 w-5" />

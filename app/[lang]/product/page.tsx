@@ -83,7 +83,7 @@ export async function generateMetadata({
       locale: lang === 'id' ? 'id_ID' : 'en_US',
       type: 'website',
       images: [{
-        url: `${SITE_CONFIG.url}/images/og-products.jpg`,
+        url: `${SITE_CONFIG.url}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: dict.products.title,

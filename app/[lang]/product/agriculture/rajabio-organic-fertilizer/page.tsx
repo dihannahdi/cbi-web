@@ -13,5 +13,5 @@ export default async function RajabioOrganicFertilizerPage({
   params: Promise<{ lang: Locale }> 
 }) {
   const { lang } = await params;
-  redirect(`/${lang}/produk-layanan/pertanian/rajabio-pupuk-organik`);
+  redirect(`/${lang}/produk-layanan/pertanian/rajabio-pupuk-organik-cair`);
 }

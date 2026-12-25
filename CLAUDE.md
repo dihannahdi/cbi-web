@@ -15,6 +15,12 @@ Project instructions for Claude Code when working on the CBI Web (PT Centra Biot
 - **Production is the VPS, NOT Vercel.** Verified 2026-09-06: nginx on the VPS proxies `centrabiotechindonesia.com` to pm2 process `centrabio-frontend` (`/var/www/centrabiotechindonesia/server.js`, port 3034), `next.config` builds `output: "standalone"`, and the `vercel` CLI on this machine reports "No existing credentials found." Any `vercel.json` or "Vercel edge cache" comment in the code is legacy/stale.
 - **Authority for the deploy procedure is `.claude/DEPLOY.md`** — do not duplicate or improvise the steps here; read that file before deploying. It covers the build-and-copy-to-VPS flow, the pm2 process names (and the naming trap with the unrelated `cbi-frontend` monitoring app), the tar-over-SSH transfer method, cache-busting verification, and rollback.
 - Deploy only after the user confirms, or when they explicitly ask for deployment.
+
+### CI/CD: GitHub repo vs server build
+- **Repo**: `https://github.com/dihannahdi/cbi-web.git` (`origin`), branch `main`. GitHub holds source only.
+- **No build or deploy on GitHub.** The only workflow is `.github/workflows/telegram-notifaction.yml`: on push to `main`/`develop` it sends a Telegram notification, nothing else. Pushing to GitHub does NOT update production.
+- **The build is produced outside GitHub** (`npm run build` → `.next/standalone`) and shipped to the VPS as an artifact per `.claude/DEPLOY.md`. `/var/www/centrabiotechindonesia/` is not a git clone, so never `git pull` there.
+- Do not add a build/deploy GitHub Action unless the user asks for it. `git push` and deploy are two separate steps; do each only when asked.
 - Always deploy from the project root, not from a worktree, unless the user says otherwise.
 
 ## VPS / SSH Access
@@ -78,7 +84,7 @@ Project instructions for Claude Code when working on the CBI Web (PT Centra Biot
 ## Contact Data
 
 - **Business WhatsApp**: `085196214187` (international: `6285196214187`).
-- **Email**: `centrabioindo@gmail.com`
+- **Email**: `centrabiotech.id@gmail.com`
 - **Address**: Sawahan RT 02 RW 07 Pasungan, Ceper, Klaten, Jawa Tengah 57465.
 
 Keep these values in sync across:

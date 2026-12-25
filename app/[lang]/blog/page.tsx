@@ -135,6 +135,13 @@ const Blog = async ({ params }: PageProps) => {
       }
     }
 
+    // BlogGrid is a client component, so every field passed here is serialized
+    // into the HTML once per article. Send only what ArticleCard renders.
+    const gridArticles = allBlogs.map(({ id, title, shortDescription, slug, publishedAt, type, image }) => ({
+      id, title, shortDescription, slug, publishedAt, type,
+      image: image && { url: image.url, alternativeText: image.alternativeText, width: image.width, height: image.height },
+    }));
+
     return (
       <section>
         {/* Structured Data for SEO */}
@@ -152,7 +159,7 @@ const Blog = async ({ params }: PageProps) => {
         {/* All Blog Articles Grid with Pagination */}
         <ContainerSection>
           <h3 className="mb-8">{dict.blog.otherArticles}</h3>
-          <BlogGrid articles={allBlogs} lang={lang} dict={dict} itemsPerPage={9} />
+          <BlogGrid articles={gridArticles} lang={lang} dict={dict} itemsPerPage={9} />
         </ContainerSection>
 
         {/* Server-rendered crawlable blog links for SEO - all 48+ blog URLs visible to Googlebot */}

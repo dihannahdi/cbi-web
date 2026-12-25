@@ -14,13 +14,13 @@
       "type": "image/x-icon"
     },
     {
-      "src": "/apple-icon.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/apple-icon.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
@@ -39,7 +39,7 @@
       "description": "Jasa maklon pupuk hayati & organik terbaik di Indonesia",
       "url": "/id/maklon-pupuk",
       "icons": [{
-        "src": "/apple-icon.png",
+        "src": "/icon-192.png",
         "sizes": "192x192"
       }]
     },
@@ -49,7 +49,7 @@
       "description": "FLORAONE, RAJABIO, BIO KILLER, SIMBIOS - Bersertifikat Kementan",
       "url": "/id/produk-layanan/pertanian",
       "icons": [{
-        "src": "/apple-icon.png",
+        "src": "/icon-192.png",
         "sizes": "192x192"
       }]
     },
@@ -59,7 +59,7 @@
       "description": "WhatsApp: +62 851-9621-4187 | centrabiotech.id@gmail.com",
       "url": "/id/contact",
       "icons": [{
-        "src": "/apple-icon.png",
+        "src": "/icon-192.png",
         "sizes": "192x192"
       }]
     }

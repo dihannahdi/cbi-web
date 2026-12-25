@@ -13,5 +13,5 @@ export default async function BlackTurboHumicAcidPage({
   params: Promise<{ lang: Locale }> 
 }) {
   const { lang } = await params;
-  redirect(`/${lang}/produk-layanan/pertanian/blackturbo-asam-humat`);
+  redirect(`/${lang}/produk-layanan/pertanian/blackturbo-asam-humat-cair`);
 }

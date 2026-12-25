@@ -162,7 +162,7 @@ const getIconComponent = (iconName: string) => {
 // Get product hero image based on slug (fallback)
 function getProductHeroImage(slug: string): string {
   const heroImages: Record<string, string> = {
-    "bioaqua": "/images/fishery/bioaqua-hero.jpg",
+    "bioaqua": "/img-placeholder.png",
   };
   return heroImages[slug] || "/img-placeholder.png";
 }
@@ -170,7 +170,7 @@ function getProductHeroImage(slug: string): string {
 // Get product main image based on slug (fallback)
 function getProductMainImage(slug: string): string {
   const productImages: Record<string, string> = {
-    "bioaqua": "/images/fishery/bioaqua-product.png",
+    "bioaqua": "/img-placeholder.png",
   };
   return productImages[slug] || "/img-placeholder.png";
 }
