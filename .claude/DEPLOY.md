@@ -59,6 +59,8 @@ ssh cbi-vps 'set -e; cd /var/www/centrabiotechindonesia
 # scp public/logo-mark.png cbi-vps:/var/www/centrabiotechindonesia/public/
 ```
 
+**Linux image library (added 2026-12-25).** The build runs on Windows, so its `node_modules` only holds `@img/sharp-win32-x64`. Without the Linux files the optimizer fails and full-size images are served. Production now also has `@img/sharp-linux-x64@0.34.5` and `@img/sharp-libvips-linux-x64@1.2.4` in `node_modules/@img`. If a deploy ever replaces `node_modules`, or `sharp` changes version, add the matching pair again with `npm pack` (never `npm install` in the app folder, it would prune the minimal `node_modules`).
+
 **Verify:** `curl` `http://127.0.0.1:3034/<routes>` on the VPS (origin) first, then the live domain. Grep the served HTML/CSS for a marker unique to the new build. **Rollback:** `rm -rf .next && mv .next.bak-<ts> .next && cp server.js.bak-<ts> server.js && pm2 restart centrabio-frontend`.
 
 **Post-deploy cache lag is nginx, NOT Cloudflare** (corrected 2026-09-06). Cloudflare returns `cf-cache-status: DYNAMIC` on page routes, i.e. it passes through and caches nothing. The stale HTML comes from an **nginx proxy cache on the VPS**:
