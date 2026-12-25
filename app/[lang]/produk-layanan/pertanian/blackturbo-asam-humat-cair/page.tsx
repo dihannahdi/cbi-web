@@ -201,7 +201,7 @@ export async function generateMetadata({
       description: description,
       images: strapiData?.heroImage?.url 
         ? [`${process.env.NEXT_PUBLIC_URL_API}${strapiData.heroImage.url}`]
-        : ['/Cover Black Turbo.webp'],
+        : ['/products/blackturbo/blackturbo-mockup.webp'],
       type: 'website',
     },
     alternates: {
@@ -250,7 +250,7 @@ export default async function BlackTurboPage({
   const productSchema = generateProductSchema({
     name: data.name,
     description: data.description,
-    image: '/Cover Black Turbo.webp',
+    image: '/products/blackturbo/blackturbo-mockup.webp',
     url: `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/blackturbo-asam-humat`,
     brand: 'Centra Biotech Indonesia',
     // NOTE: no `offers` here on purpose (was a fake `price: 0`). No real,
@@ -276,7 +276,7 @@ export default async function BlackTurboPage({
 
   // ImageObject Schema for Product Images - Google Image License Metadata
   const imageSchema = generateImageObjectSchema({
-    url: '/Cover Black Turbo.webp',
+    url: '/products/blackturbo/blackturbo-mockup.webp',
     name: `BLACK TURBO - ${lang === 'id' ? 'Asam Humat Cair' : 'Liquid Humic Acid'}`,
     caption: lang === 'id' 
       ? 'BLACK TURBO Asam Humat Cair - Pembenah Tanah Premium'
@@ -448,7 +448,7 @@ export default async function BlackTurboPage({
             <h2 className="text-3xl font-bold text-gray-900 lg:text-4xl mb-4">{lang === 'id' ? 'Dokumen Resmi & Sertifikasi' : 'Official Documents & Certifications'}</h2>
             <p className="text-gray-600 max-w-3xl mx-auto">{lang === 'id' ? 'BLACK TURBO bersertifikat resmi dari PT Centra Biotech Indonesia dan memiliki sertifikat uji laboratorium. Unduh dokumen lengkap untuk referensi Anda.' : 'BLACK TURBO is officially certified by PT Centra Biotech Indonesia and has laboratory test certificates. Download complete documents for your reference.'}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
                 <div className="w-32 h-32 flex items-center justify-center">
@@ -479,18 +479,6 @@ export default async function BlackTurboPage({
                 <div>
                   <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Standar Mutu Terjamin' : 'Guaranteed Quality Standard'}</h3>
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Terstandarisasi' : 'Standardized'}</span>
-                </div>
-              </div>
-            </div>
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image src="/Certificate Logos/KAN Logo.webp" alt="KAN Accreditation" width={128} height={128} className="object-contain group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Izin Pendaftaran Resmi' : 'Official Registration Permit'}</h3>
-                  <p className="text-sm font-mono text-[#006622] font-semibold mb-3">04.03.2024.536</p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Terdaftar Resmi' : 'Officially Registered'}</span>
                 </div>
               </div>
             </div>

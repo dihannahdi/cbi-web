@@ -13,19 +13,11 @@ import LatestNewsSection from "@/components/home/LatestNewsSection";
 import ProductServiceSection from "@/components/home/ProductServiceSection";
 import BannerContactSection from "@/components/home/BannerContactSection";
 
-import { 
-  generateOrganizationSchema, 
-  generateWebsiteSchema, 
+import {
   generateBreadcrumbSchema,
   StructuredData,
-  MultipleStructuredData 
 } from "@/utils/structuredData";
 import { generateMetadataFromProps, SITE_CONFIG } from "@/utils/seo";
-import { 
-  generateItemListSchema, 
-  generateComprehensiveOrganizationSchema,
-  generateWebsiteWithSearchSchema 
-} from "@/utils/advancedSEO";
 import { getDictionary } from "@/dictionaries";
 import { Locale, i18n, localeMetadata } from "@/i18n-config";
 import { Metadata } from "next";
@@ -162,32 +154,16 @@ const Home = async ({ params }: PageProps) => {
     return <div>{dict.common.error}</div>;
   }
 
-  // Generate structured data for SEO
-  const organizationSchema = generateOrganizationSchema({
-    name: SITE_CONFIG.name,
-    description: dict.metadata.description,
-    url: SITE_CONFIG.url,
-    logo: `${SITE_CONFIG.url}/logo.png`,
-    address: SITE_CONFIG.address,
-    contactPoint: {
-      telephone: SITE_CONFIG.phone,
-      email: SITE_CONFIG.email,
-      contactType: 'Customer Service',
-    },
-    socialMedia: [
-      SITE_CONFIG.facebook,
-      SITE_CONFIG.instagram,
-      SITE_CONFIG.linkedin,
-      SITE_CONFIG.youtube,
-    ].filter(Boolean),
-  });
-
-  const websiteSchema = generateWebsiteSchema({
-    name: SITE_CONFIG.name,
-    description: dict.metadata.description,
-    url: SITE_CONFIG.url,
-  });
-
+  // Structured data for SEO.
+  // Organization (#organization) and WebSite (#website) are NOT generated
+  // here: app/layout.tsx (root layout, wraps every route) already emits the
+  // single canonical definition of both on every page, including this one.
+  // A second, page-local definition used to sit here with the same @id but
+  // conflicting values (a fabricated /logo.png that doesn't exist in
+  // public/, a different description, a shorter sameAs/knowsAbout list) --
+  // two competing descriptions of the same entity, which is exactly what
+  // confuses Google's entity resolution for the brand. Only the breadcrumb
+  // is page-specific and safe to emit here.
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: dict.nav.home, url: `/${lang}` }
   ]);
@@ -195,10 +171,8 @@ const Home = async ({ params }: PageProps) => {
   return (
     <>
       {/* Structured Data for SEO */}
-      <StructuredData data={organizationSchema} />
-      <StructuredData data={websiteSchema} />
       <StructuredData data={breadcrumbSchema} />
-      
+
       {/* Page Content with Semantic HTML */}
       <main>
         <HeroSection data={data.headline} lang={lang} dict={dict} />

@@ -21,7 +21,11 @@ const DEFAULT_SOURCE: WhatsAppSource = 'whatsapp_float';
 // "WhatsApp Float Button" label keeps showing up unchanged in reports.
 const SOURCE_LABELS: Record<string, string> = {
   whatsapp_float: 'WhatsApp Float Button',
+  whatsapp_float_ipal: 'WhatsApp Float Button (IPAL)',
+  ipal_lab_checker: 'IPAL Lab Checker',
   article_cta: 'Article CTA',
+  article_cta_ipal: 'Article CTA (IPAL)',
+  article_body_link: 'Article Body Link',
   related_product: 'Related Product Card',
   agriculture_products: 'Agriculture Products Section',
   contact_address: 'Contact Address',

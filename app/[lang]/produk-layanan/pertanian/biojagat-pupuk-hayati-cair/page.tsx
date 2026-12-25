@@ -327,11 +327,13 @@ export default async function BiojagatlProductPage({
       url: `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/biojagat-pupuk-hayati-cair`,
       sku: 'BIOJAGAT-1L',
       mpn: 'BIOJAGAT-LOF-2024',
+      // Bare @id reference to the single canonical Organization emitted by
+      // app/layout.tsx on every page, instead of redeclaring name/url here
+      // (which previously set `name` to the legal name rather than the
+      // canonical entity's brand name -- a conflicting value for the same
+      // @id).
       manufacturer: {
-        '@type': 'Organization',
         '@id': `${SITE_CONFIG.url}#organization`,
-        name: 'PT Centra Biotech Indonesia',
-        url: SITE_CONFIG.url,
       },
       brand: {
         '@type': 'Brand',
@@ -567,7 +569,7 @@ export default async function BiojagatlProductPage({
           </div>
 
           {/* Certification Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {/* Kementerian Pertanian RI */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
@@ -635,33 +637,6 @@ export default async function BiojagatlProductPage({
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500">
                     <BadgeCheck className="h-3 w-3" />
                     {lang === 'id' ? 'Tersertifikasi' : 'Certified'}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* KAN Accreditation */}
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image
-                    src="/Certificate Logos/KAN Logo.webp"
-                    alt="KAN Accreditation"
-                    width={128}
-                    height={128}
-                    className="object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">
-                    {lang === 'id' ? 'Akreditasi KAN' : 'KAN Accreditation'}
-                  </h3>
-                  <p className="text-xs text-gray-600 mb-3">
-                    {lang === 'id' ? 'Komite Akreditasi Nasional' : 'National Accreditation Committee'}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                    <BadgeCheck className="h-3 w-3" />
-                    {lang === 'id' ? 'Terakreditasi' : 'Accredited'}
                   </span>
                 </div>
               </div>

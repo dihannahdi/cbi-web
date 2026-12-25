@@ -187,7 +187,11 @@ const SEOLinksSection = ({ lang = "id" }: SEOLinksSectionProps) => {
             <span dangerouslySetInnerHTML={{ __html: t.ctaText }} /> 
             <Link href={`/${lang}/produk-layanan`} className="mx-1 text-green-600 hover:underline">{t.ctaPupuk}</Link>, 
             <Link href={`/${lang}/produk-layanan/pertanian`} className="mx-1 text-green-600 hover:underline">{t.ctaInsektisida}</Link>, {lang === 'id' ? 'dan' : 'and'}
-            <Link href={`/${lang}/contact`} className="mx-1 text-green-600 hover:underline">{t.ctaMaklon}</Link> 
+            {/* Points at /maklon-pupuk, not /contact. The anchor text is
+                "jasa maklon pupuk" and the contact page says nothing about
+                maklon, so the strongest maklon anchor on the site was aimed at
+                a page that could not rank for it. */}
+            <Link href={`/${lang}/maklon-pupuk`} className="mx-1 text-green-600 hover:underline">{t.ctaMaklon}</Link>
             {t.ctaSuffix}
           </p>
         </div>

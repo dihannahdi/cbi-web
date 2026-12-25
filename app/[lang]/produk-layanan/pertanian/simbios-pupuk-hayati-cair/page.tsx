@@ -78,7 +78,7 @@ const WHATSAPP_MESSAGE_ID = "Halo, saya tertarik dengan produk SIMBIOS Pupuk Hay
 const WHATSAPP_MESSAGE_EN = "Hello, I'm interested in SIMBIOS Premium Biological Fertilizer. Please provide more information.";
 
 const EXTERNAL_LINKS = {
-  brochure: "https://docs.centrabiotechindonesia.com/uploads/e_brochure_Simbios_27e5cdd04c.pdf",
+  brochure: "https://docs.centrabiotechindonesia.com/uploads/e_brochure_Simbios_2026_b8418cff26.pdf",
   certificate: "https://docs.centrabiotechindonesia.com/uploads/SK_SIMBIOS_2023.pdf",
   testReport: "https://docs.centrabiotechindonesia.com/uploads/Lap_Uji_Efektifitas_Simbios_Padi_Nov_2022.pdf",
   tkdn: "https://tkdn.kemenperin.go.id/sertifikat_perush.php?id=vqUH9qalfsZtbUNxr_FTaBzIcQ11dCMcjVMHKpkQJeU,&id_siinas=P8E-9a3KhgPc2Eqnpx2ONGDJTRd5_4kK8sDa3Pq5Xr8,",
@@ -465,13 +465,13 @@ export default async function SimbiosProductPage({
       url: `${SITE_CONFIG.url}/${lang}/produk-layanan/pertanian/simbios-pupuk-hayati`,
       sku: 'SIMBIOS-1L',
       mpn: 'SIMBIOS-PREMIUM-2024',
+      // Bare @id reference to the single canonical Organization emitted by
+      // app/layout.tsx on every page, instead of redeclaring name/url/
+      // telephone/email here (which previously set `name` to the legal name
+      // rather than the canonical entity's brand name -- a conflicting
+      // value for the same @id).
       manufacturer: {
-        '@type': 'Organization',
         '@id': `${SITE_CONFIG.url}#organization`,
-        name: 'PT Centra Biotech Indonesia',
-        url: SITE_CONFIG.url,
-        telephone: '+62-851-9621-4187',
-        email: 'centrabiotech.id@gmail.com',
       },
       brand: {
         '@type': 'Brand',
@@ -536,10 +536,7 @@ export default async function SimbiosProductPage({
       "description": data.description,
       "inLanguage": lang === 'id' ? "id-ID" : "en-US",
       "isPartOf": {
-        "@type": "WebSite",
-        "@id": `${SITE_CONFIG.url}/#website`,
-        "name": "Centra Biotech Indonesia",
-        "url": SITE_CONFIG.url
+        "@id": `${SITE_CONFIG.url}#website`,
       },
       "about": {
         "@type": "Product",
@@ -586,47 +583,14 @@ export default async function SimbiosProductPage({
         { "@type": "ListItem", "position": 6, "name": lang === 'id' ? "100% organik dan ramah lingkungan" : "100% organic and eco-friendly" }
       ]
     },
-    // GEO Schema 8: Organization (Brand Authority for AI Trust)
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": `${SITE_CONFIG.url}/#organization`,
-      "name": "PT Centra Biotech Indonesia",
-      "alternateName": ["Centra Biotech", "CBI", "Centra Biotech Indonesia"],
-      "url": SITE_CONFIG.url,
-      "logo": `${SITE_CONFIG.url}/images/logo/centra-biotech-logo.png`,
-      "description": lang === 'id'
-        ? "Produsen pupuk hayati dan pupuk organik terkemuka di Indonesia dengan teknologi bio-aktivasi sejak 2011"
-        : "Leading biofertilizer and organic fertilizer manufacturer in Indonesia with bio-activation technology since 2011",
-      "foundingDate": "2011",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Sawahan RT 02 RW 07 Pasungan, Ceper",
-        "addressLocality": "Klaten",
-        "addressRegion": "Jawa Tengah",
-        "postalCode": "57465",
-        "addressCountry": "ID"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+62-851-9621-4187",
-        "contactType": "sales",
-        "availableLanguage": ["Indonesian", "English"]
-      },
-      "sameAs": [
-        "https://www.facebook.com/centrabiotech",
-        "https://www.instagram.com/centrabiotech",
-        "https://www.youtube.com/@centrabiotech",
-        "https://shopee.co.id/centrabiotech"
-      ],
-      "knowsAbout": [
-        "Biological Fertilizers",
-        "Biofertilizers",
-        "Organic Fertilizers",
-        "Agricultural Biotechnology",
-        "Bio-activation Technology"
-      ]
-    },
+    // GEO Schema 8 (Organization) removed: it redeclared #organization as a
+    // second top-level entity with a fabricated logo
+    // (/images/logo/centra-biotech-logo.png, which does not exist in
+    // public/) and dead sameAs URLs already replaced in SITE_CONFIG
+    // (facebook.com/instagram.com/youtube.com/@centrabiotech all 404).
+    // app/layout.tsx already emits the single canonical #organization on
+    // every page; a second, conflicting copy here is exactly the kind of
+    // duplicate-entity signal that confuses Google's brand resolution.
     // ImageObject Schema for Product Images - Google Image License Metadata
     // Fixes GSC issue: "Missing field 'acquireLicensePage'" and "Missing field 'creator'"
     generateImageObjectSchema({
@@ -830,7 +794,7 @@ export default async function SimbiosProductPage({
           </div>
 
           {/* Certification Cards Grid - 5 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {/* Kementerian Pertanian RI */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
@@ -866,20 +830,6 @@ export default async function SimbiosProductPage({
                 <div>
                   <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Standar SNI' : 'SNI Standard'}</h3>
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Tersertifikasi' : 'Certified'}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* KAN Accreditation */}
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image src="/Certificate Logos/KAN Logo.webp" alt="KAN Accreditation" width={128} height={128} className="object-contain group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">{lang === 'id' ? 'Akreditasi KAN' : 'KAN Accreditation'}</h3>
-                  <p className="text-xs text-gray-600 mb-3">{lang === 'id' ? 'Komite Akreditasi Nasional' : 'National Accreditation Committee'}</p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500"><BadgeCheck className="h-3 w-3" />{lang === 'id' ? 'Terakreditasi' : 'Accredited'}</span>
                 </div>
               </div>
             </div>

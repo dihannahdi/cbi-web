@@ -13,5 +13,5 @@ export default async function SimbiosBiofertilizerPage({
   params: Promise<{ lang: Locale }> 
 }) {
   const { lang } = await params;
-  redirect(`/${lang}/produk-layanan/pertanian/simbios-pupuk-hayati`);
+  redirect(`/${lang}/produk-layanan/pertanian/simbios-pupuk-hayati-cair`);
 }

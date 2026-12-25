@@ -13,9 +13,11 @@ import ContainerBlog from "@/components/layout/ContainerBlog";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import BlocksRendererClient from "@/components/common/BlockRendererClient";
 import TrackedWhatsAppButton from "@/components/common/TrackedWhatsAppButton";
-import RelatedProduct from "@/components/product/RelatedProduct";
+import BlogProductLinks from "@/components/media/article-detail/BlogProductLinks";
 import { buildWhatsAppUrl } from "@/constants/contact";
-import { getRelatedProduct } from "@/lib/relatedProduct";
+import { getBlogProductLinks } from "@/utils/blogProductLinks";
+import { isWastewaterArticle } from "@/utils/blogTopic";
+import { IPAL_CHECKER_PATH } from "@/utils/ipalStandards";
 import { Locale } from "@/i18n-config";
 import { Dictionary } from "@/dictionaries";
 import { Phone, Mail } from "lucide-react";
@@ -85,11 +87,19 @@ interface ArticleDetailProps {
    */
   title?: string;
   /**
-   * Article slug, used for click-tracking context and to look up a
-   * related product to surface next to the CTA. Optional for the same
-   * reason as `title`.
+   * Article slug, used for click-tracking context and to look up related
+   * products to surface next to the CTA. Optional for the same reason as
+   * `title`.
    */
   slug?: string;
+  /**
+   * Strapi's `focus_keyphrase` SEO field, used alongside slug and title to
+   * match the article to a relevant product in utils/blogProductLinks.ts.
+   * Only populated by app/[lang]/blog/[slug]/page.tsx today; news articles
+   * (app/[lang]/news/[slug]/page.tsx) don't fetch this field, so matching
+   * there falls back to slug + title alone.
+   */
+  focusKeyphrase?: string;
 }
 
 const ArticleDetail = ({
@@ -99,18 +109,31 @@ const ArticleDetail = ({
   dict,
   title,
   slug,
+  focusKeyphrase,
 }: ArticleDetailProps) => {
   const isEn = locale === 'en';
-  const ctaTitle = dict?.blog?.ctaTitle || (isEn ? 'Need Biotechnology Solutions?' : 'Butuh Solusi Bioteknologi?');
-  const ctaDesc = dict?.blog?.ctaDescription || (isEn ? 'Consult your agriculture, livestock, or fishery needs with our expert team.' : 'Konsultasikan kebutuhan pertanian, peternakan, atau perikanan Anda dengan tim ahli kami.');
-  const ctaWhatsapp = dict?.blog?.ctaWhatsapp || (isEn ? 'Contact via WhatsApp' : 'Hubungi via WhatsApp');
+  const lang: Locale = isEn ? 'en' : 'id';
+  // Wastewater (IPAL) articles target B2B readers, so they get a B2B CTA
+  // instead of the agriculture one.
+  const isWastewater = isWastewaterArticle(content);
+  const ctaTitle = isWastewater
+    ? 'Formula Mikroba Custom untuk IPAL Anda'
+    : dict?.blog?.ctaTitle || (isEn ? 'Need Biotechnology Solutions?' : 'Butuh Solusi Bioteknologi?');
+  const ctaDesc = isWastewater
+    ? 'Untuk kontraktor IPAL, operator, dan pengelola fasilitas. Kirim hasil uji lab outlet terakhir dan debit harian, tim teknis kami bantu membaca masalahnya dan menyusun usulan formula mikroba.'
+    : dict?.blog?.ctaDescription || (isEn ? 'Consult your agriculture, livestock, or fishery needs with our expert team.' : 'Konsultasikan kebutuhan pertanian, peternakan, atau perikanan Anda dengan tim ahli kami.');
+  const ctaWhatsapp = isWastewater
+    ? 'Konsultasi Tim Teknis via WhatsApp'
+    : dict?.blog?.ctaWhatsapp || (isEn ? 'Contact via WhatsApp' : 'Hubungi via WhatsApp');
   const ctaPhone = dict?.blog?.ctaPhone || '+62 851-9621-4187';
   const ctaEmail = dict?.blog?.ctaEmail || 'centrabiotech.id@gmail.com';
 
   // Prefill the WA message with the article title/topic so sales can see
   // what the reader was reading — falls back to a generic message when
   // the caller hasn't passed a title yet.
-  const ctaMessage = title
+  const ctaMessage = isWastewater
+    ? `Halo tim teknis Centra Biotech, saya membaca artikel "${title ?? ''}". Saya ingin konsultasi formula mikroba untuk IPAL.`
+    : title
     ? (isEn
         ? `Hello, I read the article "${title}" and would like to consult.`
         : `Halo, saya membaca artikel "${title}" dan ingin konsultasi.`)
@@ -119,14 +142,17 @@ const ArticleDetail = ({
         : 'Halo, saya ingin konsultasi seputar kebutuhan pertanian, peternakan, atau perikanan.');
   const ctaWhatsappUrl = buildWhatsAppUrl(ctaMessage);
 
-  // Only look up a related product when we actually have a slug to match.
-  const relatedProduct = slug ? getRelatedProduct(slug, isEn ? 'en' : 'id') : null;
-  const relatedProductUrl = relatedProduct
-    ? (isEn ? relatedProduct.url.replace(/^\/id\//, '/en/') : relatedProduct.url)
-    : null;
+  // Only look up related products when we actually have a slug to match.
+  // Our product catalog is agricultural, so IPAL articles get none.
+  const productLinks = slug && !isWastewater
+    ? getBlogProductLinks({ slug, title, focusKeyphrase, lang })
+    : [];
 
   return (
     <section>
+      {/* IPAL readers are B2B: give the floating WhatsApp button the same
+          message as this CTA instead of the default fertilizer one. */}
+      {isWastewater && <span hidden data-wa-float-message={ctaMessage} data-wa-float-source="whatsapp_float_ipal" />}
       <ContainerBlog>
         <BlocksRendererClient content={content} />
 
@@ -137,13 +163,21 @@ const ArticleDetail = ({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <TrackedWhatsAppButton
               href={ctaWhatsappUrl}
-              source="article_cta"
+              source={isWastewater ? "article_cta_ipal" : "article_cta"}
               context={{ slug, title }}
               className="inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-green-700"
             >
               <Phone className="h-4 w-4" />
               {ctaWhatsapp}
             </TrackedWhatsAppButton>
+            {isWastewater && (
+              <Link
+                href={IPAL_CHECKER_PATH}
+                className="inline-flex items-center gap-2 rounded-lg border border-green-600 px-5 py-2.5 text-sm font-medium text-green-700 transition-colors hover:bg-green-100"
+              >
+                Cek Hasil Lab IPAL Anda
+              </Link>
+            )}
             <div className="flex flex-col gap-1 text-sm text-[#555]">
               <span className="flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 text-green-600" />
@@ -157,16 +191,8 @@ const ArticleDetail = ({
           </div>
         </div>
 
-        {/* Related product, when the article topic matches one of ours */}
-        {relatedProduct && relatedProductUrl && (
-          <RelatedProduct
-            name={relatedProduct.name}
-            url={relatedProductUrl}
-            blurb={relatedProduct.blurb}
-            locale={isEn ? 'en' : 'id'}
-            context={{ slug }}
-          />
-        )}
+        {/* Related products, when the article topic matches one or two of ours */}
+        <BlogProductLinks products={productLinks} lang={lang} />
       </ContainerBlog>
       <ContainerSection>
         <OtherArticle type={type} locale={locale} dict={dict} />

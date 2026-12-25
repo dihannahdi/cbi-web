@@ -3,7 +3,7 @@
 // typed data. Efficacy figures in `tagline`/`roi` are target specs / field-
 // trial ranges and MUST be rendered with the readiness note below (see
 // READINESS_NOTE) — consistent with the brand's proof-led-but-honest voice
-// and the claim-safety convention in lib/relatedProduct.ts.
+// and the claim-safety convention in utils/blogProductLinks.ts.
 
 import solutionsData from "@/data/catalog/solutions.json";
 import {

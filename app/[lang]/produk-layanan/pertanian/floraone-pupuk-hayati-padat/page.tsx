@@ -433,7 +433,7 @@ export default async function FloraOneProductPage({
             <div className="lg:w-1/2">
               <div className="relative aspect-square max-w-lg mx-auto lg:mx-0">
                 <Image
-                  src="/products/floraone-padat/floraone-padat-mockup.png"
+                  src="/products/floraone-padat/floraone-padat-mockup.webp"
                   alt={`${data.name} - ${data.subtitle}`}
                   width={600}
                   height={600}
@@ -542,7 +542,7 @@ export default async function FloraOneProductPage({
           </div>
 
           {/* Certification Cards Grid - All Visible */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {/* Kementerian Pertanian RI */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
               <div className="flex flex-col items-center text-center space-y-4">
@@ -610,33 +610,6 @@ export default async function FloraOneProductPage({
                   <span className="inline-flex items-center gap-1 text-xs text-gray-500">
                     <BadgeCheck className="h-3 w-3" />
                     {lang === 'id' ? 'Tersertifikasi' : 'Certified'}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* KAN Accreditation */}
-            <div className="group bg-white rounded-2xl p-8 border border-gray-200 hover:border-[#006622]/30 hover:shadow-xl transition-all duration-300">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-32 h-32 flex items-center justify-center">
-                  <Image
-                    src="/Certificate Logos/KAN Logo.webp"
-                    alt="KAN Accreditation"
-                    width={128}
-                    height={128}
-                    className="object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-base text-gray-900 mb-2">
-                    {lang === 'id' ? 'Akreditasi KAN' : 'KAN Accreditation'}
-                  </h3>
-                  <p className="text-xs text-gray-600 mb-3">
-                    {lang === 'id' ? 'Komite Akreditasi Nasional' : 'National Accreditation Committee'}
-                  </p>
-                  <span className="inline-flex items-center gap-1 text-xs text-gray-500">
-                    <BadgeCheck className="h-3 w-3" />
-                    {lang === 'id' ? 'Terakreditasi' : 'Accredited'}
                   </span>
                 </div>
               </div>
