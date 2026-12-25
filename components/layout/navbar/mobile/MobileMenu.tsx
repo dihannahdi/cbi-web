@@ -41,6 +41,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onToggle, lang, dict }) => {
     { title: dict.nav.fishery, href: `/${lang}/produk-layanan/perikanan` },
     { title: `  ${dict.nav.perikananBiofloc}`, href: `/${lang}/produk-layanan/perikanan/biofloc` },
     { title: `  ${dict.nav.perikananUdang}`, href: `/${lang}/produk-layanan/perikanan/udang` },
+    { title: dict.nav.maklonPupuk, href: `/${lang}/maklon-pupuk` },
   ] : [
     { title: dict.nav.agriculture, href: `/${lang}/product/agriculture` },
     { title: dict.nav.livestock, href: `/${lang}/product/livestock` },
@@ -49,6 +50,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ isOpen, onToggle, lang, dict }) => {
     { title: dict.nav.fishery, href: `/${lang}/product/fishery` },
     { title: `  ${dict.nav.perikananBiofloc}`, href: `/${lang}/produk-layanan/perikanan/biofloc` },
     { title: `  ${dict.nav.perikananUdang}`, href: `/${lang}/produk-layanan/perikanan/udang` },
+    { title: dict.nav.maklonPupuk, href: `/${lang}/maklon-pupuk` },
   ];
 
   // Generate localized media links
